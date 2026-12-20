@@ -1,9 +1,10 @@
 import os
 from aws_msk_iam_sasl_signer import MSKAuthTokenProvider
 from kafka import KafkaConsumer
+from kafka.sasl.oauth import AbstractTokenProvider
 
 
-class MSKTokenProvider():
+class MSKTokenProvider(AbstractTokenProvider):
     def token(self):
         token, _ = MSKAuthTokenProvider.generate_auth_token('us-east-1')
         return token

@@ -95,7 +95,7 @@ resource "aws_lambda_function" "producer" {
   function_name    = "producer"
   role             = aws_iam_role.lambda_producer.arn
   handler          = "main.lambda_handler"
-  runtime          = "python3.9"
+  runtime          = "python3.13"
   source_code_hash = try(filebase64sha256("${path.module}/lambda/producer/lambda_function.zip"), 0)
   environment {
     variables = {
