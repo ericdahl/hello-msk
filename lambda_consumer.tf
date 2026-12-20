@@ -106,7 +106,7 @@ resource "aws_lambda_function" "consumer" {
   function_name    = "consumer"
   role             = aws_iam_role.lambda_consumer.arn
   handler          = "main.lambda_handler"
-  runtime          = "python3.9"
+  runtime          = "python3.13"
   source_code_hash = try(filebase64sha256("${path.module}/lambda/consumer/lambda_function.zip"), 0)
   timeout          = 60
   environment {
